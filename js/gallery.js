@@ -42,3 +42,19 @@ function renderGallery(photos) {
     gallery.appendChild(item);
   });
 }
+// Supabaseから写真データを取得
+async function loadGallery() {
+  const { data, error } = await supabaseClient
+    .from('photos')
+    .select('*')
+    .order('photo_date', { ascending: false });
+
+  if (error) {
+    console.error('写真の読み込みに失敗しました:', error);
+    return;
+  }
+
+  renderGallery(data);
+}
+
+document.addEventListener('DOMContentLoaded', loadGallery);
