@@ -5,6 +5,7 @@ const loginForm = document.getElementById('login-form');
 const uploadSection = document.getElementById('upload-section');
 const message = document.getElementById('message');
 const logoutButton = document.getElementById('logout-button');
+const forgotPasswordButton = document.getElementById('forgot-password-button');
 
 // ログイン状態を確認
 async function checkLogin() {
@@ -38,6 +39,29 @@ loginForm.addEventListener('submit', async (event) => {
   message.textContent = 'ログインしました。';
   loginForm.hidden = true;
   uploadSection.hidden = false;
+});
+
+// パスワード再設定メールの送信
+forgotPasswordButton.addEventListener('click', async () => {
+  const email = document.getElementById('email').value.trim();
+
+  if (!email) {
+    message.textContent = '先にメールアドレスを入力してください。';
+    return;
+  }
+
+  message.textContent = '再設定メールを送信中...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://123hujii-glitch.github.io/jours/reset-password.html'
+  });
+
+  if (error) {
+    message.textContent = 'メールを送信できませんでした: ' + error.message;
+    return;
+  }
+
+  message.textContent = '再設定メールを送信しました。メールを確認してください。';
 });
 
 // ログアウト処理
