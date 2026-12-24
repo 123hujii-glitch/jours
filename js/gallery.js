@@ -60,6 +60,7 @@ async function loadGallery() {
   return;
 }
 
+  console.log('取得した写真データ:', data);
   renderGallery(data);
 }
 
