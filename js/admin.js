@@ -7,6 +7,7 @@ const message = document.getElementById('message');
 const logoutButton = document.getElementById('logout-button');
 const forgotPasswordButton = document.getElementById('forgot-password-button');
 const pageTitle = document.getElementById('page-title');
+const uploadForm = document.getElementById('upload-form');
 
 // ログイン状態を確認
 async function checkLogin() {
@@ -81,3 +82,56 @@ logoutButton.addEventListener('click', async () => {
 });
 
 checkLogin();
+
+// 写真アップロード処理
+uploadForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const photoFile = document.getElementById('photo').files[0];
+  const photoDate = document.getElementById('photo-date').value;
+  const caption = document.getElementById('caption').value;
+
+  if (!photoFile || !photoDate) {
+    message.textContent = '写真と日付を入力してください。';
+    return;
+  }
+
+  message.textContent = 'アップロード中...';
+
+  const safeName = photoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const filePath = `${Date.now()}-${safeName}`;
+
+  // Supabase Storageに写真を保存
+  const { data: uploadData, error: uploadError } = await supabaseClient
+    .storage
+    .from('jours-photos')
+    .upload(filePath, photoFile);
+
+  if (uploadError) {
+    message.textContent = '写真のアップロードに失敗しました: ' + uploadError.message;
+    return;
+  }
+
+  // 公開URLを取得
+  const { data: urlData } = supabaseClient
+    .storage
+    .from('jours-photos')
+    .getPublicUrl(uploadData.path);
+
+  // 写真情報をデータベースに保存
+  const { error: insertError } = await supabaseClient
+    .from('photos')
+    .insert({
+      image_url: urlData.publicUrl,
+      photo_date: photoDate,
+      caption: caption
+    });
+
+  if (insertError) {
+    message.textContent = '写真情報の保存に失敗しました: ' + insertError.message;
+    return;
+  }
+
+  message.textContent = '写真をアップロードしました！';
+  uploadForm.reset();
+});
