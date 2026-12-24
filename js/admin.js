@@ -74,7 +74,9 @@ logoutButton.addEventListener('click', async () => {
   await supabaseClient.auth.signOut();
 
   loginForm.hidden = false;
+  forgotPasswordButton.hidden = false;
   uploadSection.hidden = true;
+  pageTitle.textContent = 'LOGIN';
   message.textContent = 'ログアウトしました。';
 });
 
