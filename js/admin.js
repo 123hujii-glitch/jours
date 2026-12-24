@@ -6,15 +6,17 @@ const uploadSection = document.getElementById('upload-section');
 const message = document.getElementById('message');
 const logoutButton = document.getElementById('logout-button');
 const forgotPasswordButton = document.getElementById('forgot-password-button');
+const pageTitle = document.getElementById('page-title');
 
 // ログイン状態を確認
 async function checkLogin() {
   const { data } = await supabaseClient.auth.getSession();
 
   if (data.session) {
-  loginForm.hidden = true;
-  forgotPasswordButton.hidden = true;
-  uploadSection.hidden = false;
+    loginForm.hidden = true;
+    forgotPasswordButton.hidden = true;
+    uploadSection.hidden = false;
+    pageTitle.textContent = 'ADMIN PAGE';
   }
 }
 
@@ -41,6 +43,7 @@ loginForm.addEventListener('submit', async (event) => {
   loginForm.hidden = true;
   forgotPasswordButton.hidden = true;
   uploadSection.hidden = false;
+  pageTitle.textContent = 'ADMIN PAGE';
   });
 
 // パスワード再設定メールの送信
