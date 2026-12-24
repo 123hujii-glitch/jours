@@ -12,8 +12,9 @@ async function checkLogin() {
   const { data } = await supabaseClient.auth.getSession();
 
   if (data.session) {
-    loginForm.hidden = true;
-    uploadSection.hidden = false;
+  loginForm.hidden = true;
+  forgotPasswordButton.hidden = true;
+  uploadSection.hidden = false;
   }
 }
 
@@ -38,8 +39,9 @@ loginForm.addEventListener('submit', async (event) => {
 
   message.textContent = 'ログインしました。';
   loginForm.hidden = true;
+  forgotPasswordButton.hidden = true;
   uploadSection.hidden = false;
-});
+  });
 
 // パスワード再設定メールの送信
 forgotPasswordButton.addEventListener('click', async () => {
