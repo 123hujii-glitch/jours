@@ -50,9 +50,15 @@ async function loadGallery() {
     .order('photo_date', { ascending: false });
 
   if (error) {
-    console.error('写真の読み込みに失敗しました:', error);
-    return;
-  }
+  console.error('写真の読み込みに失敗しました:', error);
+  gallery.innerHTML = `
+    <div class="empty">
+      写真の読み込みに失敗しました。<br>
+      ${error.message}
+    </div>
+  `;
+  return;
+}
 
   renderGallery(data);
 }
